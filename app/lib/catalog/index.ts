@@ -129,9 +129,13 @@ const logoFor = (name: string) => {
   return builderLogos.find((l) => l.name.toLowerCase().split(" ")[0] === key)?.img ?? null;
 };
 
+/** Used while a builder has not announced its name. Such projects get no builder page. */
+export const UNNAMED_DEV = "to-be-announced";
+
 export const builders: Builder[] = (() => {
   const map = new Map<string, Builder>();
   for (const p of projectsLite) {
+    if (p.devSlug === UNNAMED_DEV) continue;
     const entry = map.get(p.devSlug) ?? { slug: p.devSlug, name: p.dev, count: 0, logo: logoFor(p.dev) };
     entry.count += 1;
     map.set(p.devSlug, entry);

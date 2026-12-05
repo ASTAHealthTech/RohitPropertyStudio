@@ -326,6 +326,40 @@ test("Codename Deco Forest is the newest project, with a RERA note and no price"
   assert.doesNotMatch(shop, /value="goyal-hariyana-deco-forest-soukya-road"/);
 });
 
+test("Code Name Japan is listed with a RERA note, no price and the builder's facts", async () => {
+  const page = await render("/projects/nvg-world-residences-code-name-japan-bagalur");
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.match(html, /pre-launch stage/i);
+  assert.match(html, /Price on request/i);
+  assert.match(html, /1,000 – 1,200 Sq\.ft\./);
+  assert.match(html, /href="\/builders\/nvg"/);
+  const list = await (await render("/projects")).text();
+  assert.ok(list.indexOf("nvg-world-residences-code-name-japan-bagalur") > -1);
+  assert.ok(list.indexOf("nvg-world-residences-code-name-japan-bagalur") < list.indexOf("goyal-hariyana-deco-forest-soukya-road"));
+  const shop = await (await render("/reports")).text();
+  assert.doesNotMatch(shop, /value="nvg-world-residences-code-name-japan-bagalur"/);
+});
+
+test("Urban Townhouses is the newest project, names no developer and has no builder page", async () => {
+  const page = await render("/projects/urban-townhouses-north-bengaluru-airport");
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.match(html, /Developer to be announced/);
+  assert.match(html, /₹10 Cr\*/);
+  assert.match(html, /has not launched/i);
+  assert.doesNotMatch(html, /builders\/to-be-announced/);
+  assert.doesNotMatch(html, /"@type":"Offer"/);
+  const list = await (await render("/projects")).text();
+  assert.ok(list.indexOf("urban-townhouses-north-bengaluru-airport") > -1);
+  assert.ok(list.indexOf('href="/projects/urban-townhouses-north-bengaluru-airport"') < list.indexOf('href="/projects/nvg-world-residences-code-name-japan-bagalur"'));
+  const builders = await (await render("/builders")).text();
+  assert.doesNotMatch(builders, /to-be-announced/);
+  assert.equal((await render("/builders/to-be-announced")).status, 404);
+  const shop = await (await render("/reports")).text();
+  assert.doesNotMatch(shop, /value="urban-townhouses-north-bengaluru-airport"/);
+});
+
 test("compare page lines up published facts and never ranks", async () => {
   const empty = await render("/compare");
   assert.equal(empty.status, 200);

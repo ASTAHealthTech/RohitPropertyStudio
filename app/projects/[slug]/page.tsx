@@ -7,7 +7,7 @@ import { ProjectCard } from "../../components/catalog/ProjectCard";
 import { ProjectExtras, faqOf } from "../../components/catalog/ProjectExtras";
 import { ProjectGallery } from "../../components/catalog/ProjectGallery";
 import { LeadFormSlot } from "../../components/leads/LeadFormSlot";
-import { areaBySlug, detailsFor, projectBySlug, projectsInArea } from "../../lib/catalog";
+import { UNNAMED_DEV, areaBySlug, detailsFor, projectBySlug, projectsInArea } from "../../lib/catalog";
 import { company, whatsappLink } from "../../lib/company";
 import { photoSet } from "../../lib/catalog/photo";
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = projectBySlug(slug);
   if (!project) return { title: "Project not found" };
   const bits = [clean(project.config), project.loc, clean(project.price)].filter(Boolean).join(" · ");
-  const title = `${project.name} by ${project.dev}: price, plans, RERA`;
+  const title = project.devSlug === UNNAMED_DEV ? `${project.name}: price, sizes, RERA status` : `${project.name} by ${project.dev}: price, plans, RERA`;
   const description = `${project.name} in ${project.loc}. ${bits}. Floor plans, amenities, travel times and the RERA registration, from 100 Yards.`.slice(0, 300);
   return {
     title,
@@ -72,7 +72,7 @@ export default async function ProjectPage({ params }: Params) {
       description: project.about[0] ?? `${project.name} in ${project.loc}`,
       url: `/projects/${project.slug}`,
       image: project.images.map((i) => i.src),
-      ...(project.priceLakh ? { offers: { "@type": "Offer", priceCurrency: "INR", price: Math.round(project.priceLakh * 100000), availability: "https://schema.org/InStock" } } : {}),
+      ...(project.priceLakh && project.rera ? { offers: { "@type": "Offer", priceCurrency: "INR", price: Math.round(project.priceLakh * 100000), availability: "https://schema.org/InStock" } } : {}),
       provider: { "@type": "RealEstateAgent", name: company.name, telephone: company.phoneDisplay },
     },
     {
@@ -107,7 +107,7 @@ export default async function ProjectPage({ params }: Params) {
           <div className="phero__grid">
             <div className="page-hero__copy">
               <p className="eyebrow" data-enter>
-                <a href={`/builders/${project.devSlug}`}>{project.dev}</a> · {project.kind}
+                {project.devSlug === UNNAMED_DEV ? project.dev : <a href={`/builders/${project.devSlug}`}>{project.dev}</a>} · {project.kind}
               </p>
               <h1 data-split>{project.name}</h1>
               <p className="phero__loc" data-enter><MapPin size={17} aria-hidden="true" /> {project.loc}</p>

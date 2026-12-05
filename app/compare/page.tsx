@@ -4,7 +4,7 @@ import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import { AmbientBackdrop } from "../components/AmbientBackdrop";
 import { ComparePicker } from "../components/catalog/ComparePicker";
 import { LeadFormSlot } from "../components/leads/LeadFormSlot";
-import { projectBySlug, projectsLite, type Project } from "../lib/catalog";
+import { UNNAMED_DEV, projectBySlug, projectsLite, type Project } from "../lib/catalog";
 import { company, whatsappLink } from "../lib/company";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default async function ComparePage({ searchParams }: Search) {
   const slugs = (query.p ?? "").split(",").map((s) => s.trim()).filter(Boolean).filter((s, i, a) => a.indexOf(s) === i).slice(0, 3);
   const chosen = slugs.map((s) => projectBySlug(s)).filter((p): p is Project => Boolean(p));
   const rows: { label: string; value: (p: Project) => React.ReactNode }[] = [
-    { label: "Builder", value: (p) => <a href={`/builders/${p.devSlug}`}>{p.devFull || p.dev}</a> },
+    { label: "Builder", value: (p) => p.devSlug === UNNAMED_DEV ? (p.devFull || p.dev) : <a href={`/builders/${p.devSlug}`}>{p.devFull || p.dev}</a> },
     { label: "Location", value: (p) => p.loc },
     { label: "Part of the city", value: (p) => p.corr },
     { label: "Type", value: (p) => p.kind },
