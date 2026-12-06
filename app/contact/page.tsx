@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Mail, MessageCircle, Phone, MonitorPlay } from "lucide-react";
+import { Mail, Phone, MonitorPlay } from "lucide-react";
 import { AmbientBackdrop } from "../components/AmbientBackdrop";
 import { EarlyAccessForm } from "../components/EarlyAccessForm";
 import { LeadFormSlot } from "../components/leads/LeadFormSlot";
-import { company, whatsappLink } from "../lib/company";
+import { company } from "../lib/company";
 
 export const metadata: Metadata = {
-  title: "Contact 100 Yards: call, WhatsApp or visit the Kalyan Nagar office",
+  title: "Contact 100 Yards: request a call back or visit the Kalyan Nagar office",
   description: `Talk to a 100 Yards property advisor. ${company.address}. ${company.hours}.`,
   alternates: { canonical: "/contact" },
 };
@@ -21,7 +21,7 @@ export default function ContactPage() {
           <div className="page-hero__copy">
             <p className="eyebrow" data-enter>Contact</p>
             <h1 data-split>Our property experts are one step away.</h1>
-            <p data-enter>Ask for a call back, message us on WhatsApp, or walk into the office. {company.hours}.</p>
+            <p data-enter>Ask for a call back, call us, or walk into the office. {company.hours}.</p>
           </div>
           <div className="page-hero__aside" data-enter>
             <strong>Office</strong>
@@ -37,9 +37,6 @@ export default function ContactPage() {
             <p className="eyebrow">Direct channels</p>
             <h2 data-split>Prefer to speak directly?</h2>
             <div className="channels">
-              <a href={whatsappLink("Hi, I would like to speak to a property advisor.")} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">
-                <span><MessageCircle size={16} aria-hidden="true" />WhatsApp</span><strong>{company.phoneDisplay}</strong>
-              </a>
               <a href={company.phoneHref} data-track="call_clicked"><span><Phone size={16} aria-hidden="true" />Call (India)</span><strong>{company.phoneDisplay}</strong></a>
               <a href={company.dubaiPhoneHref} data-track="call_clicked"><span><Phone size={16} aria-hidden="true" />Call (Dubai)</span><strong>{company.dubaiPhoneDisplay}</strong></a>
               <a href={`mailto:${company.email}`}><span><Mail size={16} aria-hidden="true" />Email</span><strong>{company.email}</strong></a>

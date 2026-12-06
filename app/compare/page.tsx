@@ -5,7 +5,7 @@ import { AmbientBackdrop } from "../components/AmbientBackdrop";
 import { ComparePicker } from "../components/catalog/ComparePicker";
 import { LeadFormSlot } from "../components/leads/LeadFormSlot";
 import { UNNAMED_DEV, projectBySlug, projectsLite, type Project } from "../lib/catalog";
-import { company, whatsappLink } from "../lib/company";
+import { company } from "../lib/company";
 
 export const metadata: Metadata = {
   title: "Compare projects in Bangalore side by side",
@@ -95,7 +95,7 @@ export default async function ComparePage({ searchParams }: Search) {
             <p className="cmp__note">
               Every figure is the builder&apos;s own published figure, as shown on each project page. &ldquo;Not published&rdquo; means the builder has not shared it with us.
               Check each RERA number on <a href={company.reraVerifyUrl} target="_blank" rel="noreferrer">the Karnataka RERA register</a> before you book.
-              {chosen.length > 1 && <> Want these compared on carpet area and total cost? <a href={whatsappLink(`Hi, please help me compare ${names}.`)} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">Ask an advisor on WhatsApp</a>.</>}
+              {chosen.length > 1 && <> Want these compared on carpet area and total cost? <a href="/contact#callback" data-track="callback_cta">Ask an advisor to call you</a>.</>}
             </p>
           )}
         </div>

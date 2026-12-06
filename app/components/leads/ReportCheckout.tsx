@@ -1,8 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { ArrowRight, CheckCircle2, Download, Lock } from "lucide-react";
-import { WaIcon } from "../WaIcon";
+import { ArrowRight, CheckCircle2, Download, Lock, Phone } from "lucide-react";
 
 /**
  * Buy a report online. The buyer picks one of the projects on sale, pays in
@@ -69,7 +68,7 @@ export function ReportCheckout({ projects, price, preset }: { projects: ShopProj
             try { window.gtag?.("event", "purchase", { transaction_id: reply.razorpay_payment_id, value: (order.amount ?? 0) / 100, currency: "INR" }); } catch { /* tag blocked */ }
           } catch {
             setStatus("error");
-            setMessage(`Your payment went through (reference ${reply.razorpay_payment_id}) but this page could not confirm it. You do not need to pay again: we have the record and will email your report. WhatsApp +91 99168 66667 with the reference if you need help.`);
+            setMessage(`Your payment went through (reference ${reply.razorpay_payment_id}) but this page could not confirm it. You do not need to pay again: we have the record and will email your report. Call +91 99168 66667 with the reference if you need help.`);
           }
         },
       });
@@ -82,7 +81,6 @@ export function ReportCheckout({ projects, price, preset }: { projects: ShopProj
   }
 
   if (status === "paid" && done) {
-    const wa = `Hi, I paid for the ${done.project} report on 100yards.in. Payment reference ${done.paymentId}.`;
     return (
       <div className="form__success lead-form__done" role="status" id="order-form">
         <CheckCircle2 size={34} aria-hidden="true" />
@@ -90,7 +88,7 @@ export function ReportCheckout({ projects, price, preset }: { projects: ShopProj
         <h3>Thank you. Your report for {done.project} is confirmed.</h3>
         <p>
           {done.download
-            ? "Your report is ready. Download it now and keep the file. If the download fails, message us with the payment reference and we will send it."
+            ? "Your report is ready. Download it now and keep the file. If the download fails, call us with the payment reference and we will send it."
             : `Your report is being prepared and will reach ${done.email} within 24–48 hours.`}
         </p>
         <p className="annot">Payment reference: {done.paymentId}</p>
@@ -98,8 +96,8 @@ export function ReportCheckout({ projects, price, preset }: { projects: ShopProj
           {done.download && (
             <a className="button button--gold" href={done.download} data-track="report_downloaded"><Download size={20} aria-hidden="true" /> Download the report</a>
           )}
-          <a className="button button--wa" href={`https://wa.me/919916866667?text=${encodeURIComponent(wa)}`} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">
-            <WaIcon size={24} /> Message us on WhatsApp
+          <a className="button button--outline" href="tel:+919916866667" data-track="call_clicked">
+            <Phone size={20} aria-hidden="true" /> Call +91 99168 66667
           </a>
         </div>
       </div>

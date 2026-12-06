@@ -2,14 +2,14 @@
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CornerDownLeft, Sparkles } from "lucide-react";
-import { course, glossaryTerms } from "../lib/siteContent";
+import { glossaryTerms } from "../lib/siteContent";
 
 /**
  * "Ask the Academy" — a small, honest AI tutor.
  *
  * Answers stream in token by token from /api/ask (Workers AI). When the AI is
  * unavailable — no binding, free quota spent, model error — the panel falls
- * back to matching glossary definitions and the WhatsApp channel, and says so
+ * back to matching glossary definitions and the call-back form, and says so
  * plainly instead of pretending.
  */
 
@@ -38,7 +38,7 @@ function glossaryFallback(question: string): string {
     .slice(0, 2);
 
   if (!matches.length) {
-    return "The AI guide is resting right now and no glossary entry matches this directly. The Hundred Yards team can answer on WhatsApp, or try the glossary above.";
+    return "The AI guide is resting right now and no glossary entry matches this directly. The Hundred Yards team can answer on a call: use the call-back form, or try the glossary above.";
   }
   const definitions = matches.map(({ item }) => `${item.term}: ${item.definition}`).join("\n\n");
   return `The AI guide is resting right now, so here is the closest glossary answer instead.\n\n${definitions}`;
@@ -177,8 +177,8 @@ export function AcademyGuide() {
                 <span className="guide__caret" aria-hidden="true" />
               )}
               {turn.fallback && (
-                <a className="text-link" href={course.whatsapp} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">
-                  Ask the team on WhatsApp <ArrowUpRight size={13} aria-hidden="true" />
+                <a className="text-link" href="/contact#callback" data-track="callback_cta">
+                  Ask the team to call you <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
               )}
             </div>

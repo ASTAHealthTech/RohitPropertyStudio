@@ -2,7 +2,6 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
-import { WaIcon } from "../WaIcon";
 
 /**
  * One form component, seven forms. Each `kind` asks only what that visitor
@@ -216,7 +215,6 @@ export function LeadForm({ kind, projectSlug, projectName, siteKey, id, compact 
   }
 
   if (status === "success") {
-    const text = projectName ? `Hi, I just enquired about ${projectName} on 100yards.in.` : "Hi, I just sent an enquiry on 100yards.in.";
     return (
       <div className="form__success lead-form__done" role="status" id={uid}>
         <CheckCircle2 size={34} aria-hidden="true" />
@@ -226,9 +224,6 @@ export function LeadForm({ kind, projectSlug, projectName, siteKey, id, compact 
         <div className="lead-form__next">
           <a className="button button--gold" href="tel:+919916866667" data-track="call_clicked">
             <Phone size={21} aria-hidden="true" /> Call +91 99168 66667
-          </a>
-          <a className="button button--wa" href={`https://wa.me/919916866667?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">
-            <WaIcon size={24} /> Continue on WhatsApp
           </a>
         </div>
       </div>

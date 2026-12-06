@@ -41,6 +41,6 @@ export async function POST(request: Request) {
     return json({ orderId: order.id, keyId: keys.id, amount: PRICE_PAISE, project: project.name, name, email, phone: `+91${digits}` }, 201);
   } catch (error) {
     console.error("Report order failed", error);
-    return json({ message: "We could not start the payment just now. Please try again, or WhatsApp +91 99168 66667." }, 503);
+    return json({ message: "We could not start the payment just now. Please try again, or call +91 99168 66667." }, 503);
   }
 }

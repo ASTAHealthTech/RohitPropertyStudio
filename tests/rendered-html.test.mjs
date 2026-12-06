@@ -360,6 +360,16 @@ test("Urban Townhouses is the newest project, names no developer and has no buil
   assert.doesNotMatch(shop, /value="urban-townhouses-north-bengaluru-airport"/);
 });
 
+test("no page carries a WhatsApp link; the form and the phone are the contact routes", async () => {
+  for (const path of ["/", "/contact", "/projects", "/projects/birla-evara-sarjapur-road", "/enquire/sobha-parq-city-hennur", "/reports", "/compare", "/resources", "/lab", "/datalab"]) {
+    const html = await (await render(path)).text();
+    assert.doesNotMatch(html, /wa\.me/, `${path} still has a WhatsApp link`);
+  }
+  const contact = await (await render("/contact")).text();
+  assert.match(contact, /tel:\+919916866667/);
+  assert.match(contact, /id="callback"/);
+});
+
 test("compare page lines up published facts and never ranks", async () => {
   const empty = await render("/compare");
   assert.equal(empty.status, 200);

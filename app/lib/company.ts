@@ -114,7 +114,7 @@ export const tracking = {
   googleTagId: "AW-18592672661", // e.g. "AW-123456789" or "G-XXXXXXX"
   googleLeadLabel: "BRITCLufpb8dEJXX1qFF", // conversion label for a submitted lead, e.g. "AbCdEfGh"
   googleCallLabel: "ih9iCOuQqL8dEJXX1qFF", // optional: conversion label for a tap on a phone number on the site
-  googleWhatsappLabel: "j1uqCM7lo78dEJXX1qFF", // optional: conversion label for a tap on a WhatsApp link on the site
+  googleWhatsappLabel: "", // off: the site has no WhatsApp links since December 2026 (was "j1uqCM7lo78dEJXX1qFF")
 } as const;
 
 export const organizationJsonLd = {

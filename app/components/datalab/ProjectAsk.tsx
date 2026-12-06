@@ -31,7 +31,7 @@ export function ProjectAsk({ slug, name }: { slug: string; name: string }) {
     const fallback = () => {
       setStatus("fallback");
       setAnswer(
-        `The guide is resting right now. The register facts for ${name} are shown above — for anything beyond them, the official K-RERA register link or the WhatsApp button below will get you an answer from a person.`,
+        `The guide is resting right now. The register facts for ${name} are shown above — for anything beyond them, the official K-RERA register link or the call-back form on the contact page will get you an answer from a person.`,
       );
       busyRef.current = false;
     };

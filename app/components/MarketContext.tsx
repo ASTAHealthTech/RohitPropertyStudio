@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import { course } from "../lib/siteContent";
 import { hpiSeries, hpiSource, marketNotes } from "../lib/marketData";
 
 function formatValue(note: (typeof marketNotes)[number]) {
@@ -76,7 +75,7 @@ export function MarketContext() {
         <p className="market__boundary">
           Published context, not a recommendation. Market figures change, vary by micro-market, and say
           nothing about any specific project — verify current numbers before acting on them.
-          <a className="text-link" href={course.whatsapp} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">
+          <a className="text-link" href="/contact#callback" data-track="callback_cta">
             Discuss with the team <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </p>

@@ -2,7 +2,6 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { ArrowUpRight, ScanSearch } from "lucide-react";
-import { course } from "../../lib/siteContent";
 
 const samples = [
   "₹7,250/sqft on SBUA, 1.5% floor rise, 2 covered CP ₹4.5L, clubhouse ₹3L, corpus ₹2/sqft, CLP 10:80:10",
@@ -107,8 +106,8 @@ export function DealDecoder() {
           {answer.split("\n").filter(Boolean).map((line, i) => <p key={i}>{line}</p>)}
           {status === "busy" && <span className="guide__caret" aria-hidden="true" />}
           {status === "fallback" && (
-            <a className="text-link" href={course.whatsapp} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">
-              Ask the team on WhatsApp <ArrowUpRight size={13} aria-hidden="true" />
+            <a className="text-link" href="/contact#callback" data-track="callback_cta">
+              Ask the team to call you <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           )}
         </div>

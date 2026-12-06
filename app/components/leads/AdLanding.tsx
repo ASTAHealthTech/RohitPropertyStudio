@@ -2,8 +2,7 @@
 import { BadgeCheck, MapPin, Phone } from "lucide-react";
 import { AmbientBackdrop } from "../AmbientBackdrop";
 import { LeadFormSlot } from "./LeadFormSlot";
-import { assurances, company, whatsappLink } from "../../lib/company";
-import { WaIcon } from "../WaIcon";
+import { assurances, company } from "../../lib/company";
 import type { Img } from "../../lib/catalog";
 import { photoSet } from "../../lib/catalog/photo";
 
@@ -32,12 +31,11 @@ export type AdLandingProps = {
 
 const steps = [
   { title: "An advisor calls you", copy: `We call the number you leave, during office hours (${company.hours.toLowerCase()}).` },
-  { title: "You get the current price sheet", copy: "Today's price, the floor plans and what is still available, sent to your WhatsApp." },
+  { title: "You get the current price sheet", copy: "Today's price, the floor plans and what is still available, sent to you after a short call." },
   { title: "You visit, if you want to", copy: "We walk the site with you. There is no charge and no pressure to book." },
 ];
 
 export function AdLanding({ eyebrow, title, place, intro, facts, cover, coverAlt, rera, reraNote, topic, slug, picks, picksTitle }: AdLandingProps) {
-  const wa = whatsappLink(`Hi, I would like details of ${topic}.`);
   return (
     <main id="main-content" className="adpage">
       <header className="adbar">
@@ -66,7 +64,7 @@ export function AdLanding({ eyebrow, title, place, intro, facts, cover, coverAlt
           <div className="adhero__form" id="enquire">
             <LeadFormSlot kind="ad" id="ad-enquiry" projectSlug={slug} projectName={topic} compact />
             <p className="adhero__or">
-              Prefer to talk now? <a href={company.phoneHref} data-track="call_clicked">Call {company.phoneDisplay}</a> or <a href={wa} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">WhatsApp us</a>.
+              Prefer to talk now? <a href={company.phoneHref} data-track="call_clicked">Call {company.phoneDisplay}</a>.
             </p>
           </div>
 
@@ -148,7 +146,6 @@ export function AdLanding({ eyebrow, title, place, intro, facts, cover, coverAlt
 
       <nav className="adbarb" aria-label="Contact">
         <a href={company.phoneHref} data-track="call_clicked"><Phone size={21} aria-hidden="true" /> Call</a>
-        <a className="adbarb__wa" href={wa} target="_blank" rel="noreferrer" data-track="whatsapp_clicked"><WaIcon size={24} /> WhatsApp</a>
         <a className="adbarb__main" href="#enquire">Get price</a>
       </nav>
     </main>

@@ -66,7 +66,7 @@
   .mobile-nav .button { margin-top: var(--s-6); }
 }
 
-/* ---------- contact dock (WhatsApp, call, call back) ---------- */
+/* ---------- contact dock (enquiry form, call) ---------- */
 .dock {
   position: fixed; z-index: var(--z-sticky); right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px);
   display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
@@ -81,7 +81,7 @@
 .dock a:hover { transform: translateY(-2px); }
 .dock a:focus-visible { outline: 2px solid var(--on-dark); outline-offset: 3px; }
 .dock__btn em { font-style: normal; font-weight: 500; }
-.dock__btn--wa { border: 1px solid var(--wa); background: var(--wa); color: var(--navy); }
+.dock__btn--form { border: 1px solid var(--gold); background: var(--navy); color: var(--on-dark); }
 .dock__btn--call { border: 1px solid var(--gold); background: var(--gold); color: var(--navy); }
 .dock .dock__cta {
   border: 1px solid var(--gold); background: var(--navy); color: var(--gold-hi);
@@ -103,7 +103,7 @@ html.opening-on .dock { display: none; }
   .dock .dock__cta { order: 3; flex: 1.25 1 0; opacity: 1; transform: none; pointer-events: auto; background: var(--navy); font-size: 13.5px; line-height: 1.2; text-align: center; }
   .dock .dock__cta svg { display: none; }
   .dock__btn--call { order: 1; }
-  .dock__btn--wa { order: 2; }
+  .dock__btn--form { order: 2; flex: 1.35 1 0; font-size: 14.5px; }
   .dock-space { display: block; height: calc(64px + env(safe-area-inset-bottom)); }
 }
 

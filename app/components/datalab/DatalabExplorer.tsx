@@ -49,11 +49,6 @@ const promoterLabel = (p: Project) => p.promoter || "Promoter on register — pe
 const rankScore = (p: Project) =>
   (STATUS_WEIGHT[p.status] ?? 1) * 10 + Math.min(promoterCounts[p.promoter] || 1, 8);
 
-const whatsappFor = (p: Project) =>
-  `https://wa.me/919916866667?text=${encodeURIComponent(
-    `Hi, I found ${p.name} (${p.locality}) on the Bengaluru Datalab and would like to know more.`,
-  )}`;
-
 function MiniMap({ project }: { project: Project }) {
   const [view, setView] = useState<"idle" | "map" | "street">("idle");
   const { lat, lng, matched } = localityLatLng(project.locality, project.zone);
@@ -316,7 +311,7 @@ export function DatalabExplorer() {
               </div>
             )}
             <div className="dossier__cta">
-              <a className="button button--gold button--sm" href={whatsappFor(open)} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">
+              <a className="button button--gold button--sm" href="/contact#callback" data-track="callback_cta">
                 Ask about this project <ArrowUpRight size={14} aria-hidden="true" />
               </a>
               <button className="button button--outline button--sm" onClick={() => toggleCompare(open.slug)}>

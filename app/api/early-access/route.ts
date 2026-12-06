@@ -101,6 +101,6 @@ export async function POST(request: Request) {
     return json({ message: "The team can now contact you when the launch details are confirmed." }, 201);
   } catch (error) {
     console.error("Early access submission failed", error);
-    return json({ message: "The list is temporarily unavailable. Please use WhatsApp or email instead." }, 503);
+    return json({ message: "The list is temporarily unavailable. Please call or email instead." }, 503);
   }
 }

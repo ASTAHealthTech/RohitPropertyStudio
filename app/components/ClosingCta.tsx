@@ -1,5 +1,5 @@
-import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { whatsappLink } from "../lib/company";
+import { ArrowUpRight, Phone } from "lucide-react";
+import { company } from "../lib/company";
 import { Signature } from "./Signature";
 
 export function ClosingCta({
@@ -25,8 +25,8 @@ export function ClosingCta({
             <a className="button button--gold" href="/contact#callback" data-track="callback_cta">
               Request a call back <ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <a className="text-link" href={whatsappLink("Hi, I would like to speak to a property advisor.")} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">
-              <MessageCircle size={15} aria-hidden="true" /> WhatsApp us
+            <a className="text-link" href={company.phoneHref} data-track="call_clicked">
+              <Phone size={15} aria-hidden="true" /> Call {company.phoneDisplay}
             </a>
           </div>
         </div>

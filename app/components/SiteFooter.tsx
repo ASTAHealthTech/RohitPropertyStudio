@@ -1,6 +1,6 @@
-import { Mail, MessageCircle, Phone, MonitorPlay } from "lucide-react";
+import { FileText, Mail, Phone, MonitorPlay } from "lucide-react";
 import { areas } from "../lib/catalog";
-import { company, footerNav, whatsappLink } from "../lib/company";
+import { company, footerNav } from "../lib/company";
 
 /** The closing CTA already asks for the call back, so the footer carries the direct channels and the map of the site. */
 export function SiteFooter() {
@@ -14,8 +14,8 @@ export function SiteFooter() {
           <p className="site-footer__addr">{company.legal}<br />{company.address}<br />{company.hours}</p>
         </div>
         <div className="site-footer__channels" data-reveal data-reveal-delay="1">
-          <a href={whatsappLink("Hi, I would like to speak to a property advisor.")} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">
-            <MessageCircle size={16} aria-hidden="true" /> WhatsApp <strong>{company.phoneDisplay}</strong>
+          <a href="/contact#callback" data-track="callback_cta">
+            <FileText size={16} aria-hidden="true" /> Enquiry <strong>Request a call back</strong>
           </a>
           <a href={company.phoneHref} data-track="call_clicked"><Phone size={16} aria-hidden="true" /> India <strong>{company.phoneDisplay}</strong></a>
           <a href={company.dubaiPhoneHref} data-track="call_clicked"><Phone size={16} aria-hidden="true" /> Dubai <strong>{company.dubaiPhoneDisplay}</strong></a>

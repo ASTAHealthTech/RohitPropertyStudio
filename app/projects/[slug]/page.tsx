@@ -1,14 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, BadgeCheck, Check, ChevronRight, Clock, FileText, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Check, ChevronRight, Clock, FileText, MapPin, Phone } from "lucide-react";
 import { AmbientBackdrop } from "../../components/AmbientBackdrop";
 import { ProjectCard } from "../../components/catalog/ProjectCard";
 import { ProjectExtras, faqOf } from "../../components/catalog/ProjectExtras";
 import { ProjectGallery } from "../../components/catalog/ProjectGallery";
 import { LeadFormSlot } from "../../components/leads/LeadFormSlot";
 import { UNNAMED_DEV, areaBySlug, detailsFor, projectBySlug, projectsInArea } from "../../lib/catalog";
-import { company, whatsappLink } from "../../lib/company";
+import { company } from "../../lib/company";
 import { photoSet } from "../../lib/catalog/photo";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -114,8 +114,8 @@ export default async function ProjectPage({ params }: Params) {
               <div className="page-hero__actions" data-enter>
                 <a className="button button--gold" href="#enquire" data-track="project_enquire_cta">Get price &amp; plans <ArrowUpRight size={16} aria-hidden="true" /></a>
                 <a className="button button--outline" href="#visit" data-track="project_visit_cta">Book a site visit</a>
-                <a className="text-link" href={whatsappLink(`Hi, I would like details of ${project.name}.`)} target="_blank" rel="noreferrer" data-track="whatsapp_clicked">
-                  <MessageCircle size={15} aria-hidden="true" /> WhatsApp us
+                <a className="text-link" href={company.phoneHref} data-track="call_clicked">
+                  <Phone size={15} aria-hidden="true" /> Call {company.phoneDisplay}
                 </a>
               </div>
             </div>
