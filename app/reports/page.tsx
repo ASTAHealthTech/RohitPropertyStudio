@@ -30,7 +30,7 @@ const steps = [
   ["Choose the project", "Pick it from the list of projects on sale. A project not on the list can be requested below."],
   ["Pay online", `${price}, by UPI, card or net banking, in Razorpay's secure window. That is the full price.`],
   ["Download at once", "Your report opens for download the moment the payment is confirmed. Keep it, print it, share it with family."],
-  ["Talk to us", "Call us with the report in hand. We arrange the site visit and the current price sheet at no charge."],
+  ["Talk to us", "Request a call back with the report in hand. We arrange the site visit and the current price sheet at no charge."],
 ] as const;
 
 export default function ReportsPage() {

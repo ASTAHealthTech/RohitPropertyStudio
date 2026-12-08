@@ -17,7 +17,6 @@ export function SiteFooter() {
           <a href="/contact#callback" data-track="callback_cta">
             <FileText size={16} aria-hidden="true" /> Enquiry <strong>Request a call back</strong>
           </a>
-          <a href={company.phoneHref} data-track="call_clicked"><Phone size={16} aria-hidden="true" /> India <strong>{company.phoneDisplay}</strong></a>
           <a href={company.dubaiPhoneHref} data-track="call_clicked"><Phone size={16} aria-hidden="true" /> Dubai <strong>{company.dubaiPhoneDisplay}</strong></a>
           <a href={`mailto:${company.email}`}><Mail size={16} aria-hidden="true" /> Email <strong>{company.email}</strong></a>
           <a href={company.youtube} target="_blank" rel="noreferrer" data-track="youtube_clicked"><MonitorPlay size={16} aria-hidden="true" /> YouTube <strong>@RealtorRohitSingh</strong></a>

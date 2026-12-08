@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, BadgeCheck, Check, ChevronRight, Clock, FileText, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Check, ChevronRight, Clock, FileText, MapPin } from "lucide-react";
 import { AmbientBackdrop } from "../../components/AmbientBackdrop";
 import { ProjectCard } from "../../components/catalog/ProjectCard";
 import { ProjectExtras, faqOf } from "../../components/catalog/ProjectExtras";
@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: Params) {
       url: `/projects/${project.slug}`,
       image: project.images.map((i) => i.src),
       ...(project.priceLakh && project.rera ? { offers: { "@type": "Offer", priceCurrency: "INR", price: Math.round(project.priceLakh * 100000), availability: "https://schema.org/InStock" } } : {}),
-      provider: { "@type": "RealEstateAgent", name: company.name, telephone: company.phoneDisplay },
+      provider: { "@type": "RealEstateAgent", name: company.name },
     },
     {
       "@context": "https://schema.org",
@@ -114,9 +114,6 @@ export default async function ProjectPage({ params }: Params) {
               <div className="page-hero__actions" data-enter>
                 <a className="button button--gold" href="#enquire" data-track="project_enquire_cta">Get price &amp; plans <ArrowUpRight size={16} aria-hidden="true" /></a>
                 <a className="button button--outline" href="#visit" data-track="project_visit_cta">Book a site visit</a>
-                <a className="text-link" href={company.phoneHref} data-track="call_clicked">
-                  <Phone size={15} aria-hidden="true" /> Call {company.phoneDisplay}
-                </a>
               </div>
             </div>
             {cover && (

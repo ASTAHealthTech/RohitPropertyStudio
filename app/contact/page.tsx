@@ -21,7 +21,7 @@ export default function ContactPage() {
           <div className="page-hero__copy">
             <p className="eyebrow" data-enter>Contact</p>
             <h1 data-split>Our property experts are one step away.</h1>
-            <p data-enter>Ask for a call back, call us, or walk into the office. {company.hours}.</p>
+            <p data-enter>Ask for a call back or walk into the office. {company.hours}.</p>
           </div>
           <div className="page-hero__aside" data-enter>
             <strong>Office</strong>
@@ -37,7 +37,6 @@ export default function ContactPage() {
             <p className="eyebrow">Direct channels</p>
             <h2 data-split>Prefer to speak directly?</h2>
             <div className="channels">
-              <a href={company.phoneHref} data-track="call_clicked"><span><Phone size={16} aria-hidden="true" />Call (India)</span><strong>{company.phoneDisplay}</strong></a>
               <a href={company.dubaiPhoneHref} data-track="call_clicked"><span><Phone size={16} aria-hidden="true" />Call (Dubai)</span><strong>{company.dubaiPhoneDisplay}</strong></a>
               <a href={`mailto:${company.email}`}><span><Mail size={16} aria-hidden="true" />Email</span><strong>{company.email}</strong></a>
               <a href={company.youtube} target="_blank" rel="noreferrer" data-track="youtube_clicked"><span><MonitorPlay size={16} aria-hidden="true" />YouTube</span><strong>@RealtorRohitSingh</strong></a>

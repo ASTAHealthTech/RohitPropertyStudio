@@ -66,7 +66,7 @@
   .mobile-nav .button { margin-top: var(--s-6); }
 }
 
-/* ---------- contact dock (enquiry form, call) ---------- */
+/* ---------- contact dock (enquiry form only since Dec 2026) ---------- */
 .dock {
   position: fixed; z-index: var(--z-sticky); right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px);
   display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
@@ -83,6 +83,7 @@
 .dock__btn em { font-style: normal; font-weight: 500; }
 .dock__btn--form { border: 1px solid var(--gold); background: var(--navy); color: var(--on-dark); }
 .dock__btn--call { border: 1px solid var(--gold); background: var(--gold); color: var(--navy); }
+.dock__btn--solo { background: var(--gold); color: var(--navy); }
 .dock .dock__cta {
   border: 1px solid var(--gold); background: var(--navy); color: var(--gold-hi);
   font-weight: 500; opacity: 0; transform: translateY(14px); pointer-events: none;

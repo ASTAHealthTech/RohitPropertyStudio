@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { BadgeCheck, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, MapPin } from "lucide-react";
 import { AmbientBackdrop } from "../AmbientBackdrop";
 import { LeadFormSlot } from "./LeadFormSlot";
 import { assurances, company } from "../../lib/company";
@@ -7,7 +7,8 @@ import type { Img } from "../../lib/catalog";
 import { photoSet } from "../../lib/catalog/photo";
 
 /**
- * The page an ad lands on. One job: the visitor reads the facts and enquires or calls.
+ * The page an ad lands on. One job: the visitor reads the facts and sends the enquiry form.
+ * There is no phone number here: call buttons on ad pages drew spam calls (December 2026).
  * No site menu, no footer map. Every fact comes from the catalogue; nothing is written here
  * that the listing does not already state.
  */
@@ -42,8 +43,8 @@ export function AdLanding({ eyebrow, title, place, intro, facts, cover, coverAlt
         <div className="site-brand" aria-label={company.name}>
           <img className="site-brand__logo" src="/brand/logo.png" alt="100 Yards" width={416} height={259} />
         </div>
-        <a className="button button--gold button--sm" href={company.phoneHref} data-track="call_clicked">
-          <Phone size={15} aria-hidden="true" /> <span className="adbar__num">{company.phoneDisplay}</span><span className="adbar__short">Call</span>
+        <a className="button button--gold button--sm" href="#enquire" data-track="ad_enquire_cta">
+          Get price <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       </header>
 
@@ -63,9 +64,7 @@ export function AdLanding({ eyebrow, title, place, intro, facts, cover, coverAlt
 
           <div className="adhero__form" id="enquire">
             <LeadFormSlot kind="ad" id="ad-enquiry" projectSlug={slug} projectName={topic} compact />
-            <p className="adhero__or">
-              Prefer to talk now? <a href={company.phoneHref} data-track="call_clicked">Call {company.phoneDisplay}</a>.
-            </p>
+            <p className="adhero__or">One advisor from 100 Yards calls you back. No spam, no shared lists.</p>
           </div>
 
           <div className="adhero__more">
@@ -145,7 +144,6 @@ export function AdLanding({ eyebrow, title, place, intro, facts, cover, coverAlt
       </footer>
 
       <nav className="adbarb" aria-label="Contact">
-        <a href={company.phoneHref} data-track="call_clicked"><Phone size={21} aria-hidden="true" /> Call</a>
         <a className="adbarb__main" href="#enquire">Get price</a>
       </nav>
     </main>

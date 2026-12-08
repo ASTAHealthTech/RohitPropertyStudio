@@ -117,6 +117,6 @@ export async function POST(request: Request) {
     return json({ id, message: "Thank you. Our team will call you shortly." }, 201);
   } catch (error) {
     console.error("Lead submission failed", error);
-    return json({ message: "We could not save your details just now. Please call +91 99168 66667." }, 503);
+    return json({ message: "We could not save your details just now. Please try again in a few minutes, or email sales@100yards.in." }, 503);
   }
 }

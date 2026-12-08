@@ -33,7 +33,7 @@ export default function NriPage() {
             <strong>Dubai</strong>
             <p><a href={company.dubaiPhoneHref}>{company.dubaiPhoneDisplay}</a></p>
             <strong>India</strong>
-            <p><a href={company.phoneHref}>{company.phoneDisplay}</a></p>
+            <p><a href="#nri-form">Request a call</a></p>
           </div>
         </div>
       </section>

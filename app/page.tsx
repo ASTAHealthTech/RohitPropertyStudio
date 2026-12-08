@@ -307,7 +307,6 @@ export default function HomePage() {
             <dl className="office" data-reveal>
               <div><dt>Office</dt><dd>{company.address}</dd></div>
               <div><dt>Hours</dt><dd>{company.hours}</dd></div>
-              <div><dt>India</dt><dd><a href={company.phoneHref}>{company.phoneDisplay}</a></dd></div>
               <div><dt>Dubai</dt><dd><a href={company.dubaiPhoneHref}>{company.dubaiPhoneDisplay}</a></dd></div>
             </dl>
           </div>

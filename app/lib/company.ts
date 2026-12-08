@@ -9,12 +9,10 @@ export const company = {
   line: "Real estate advisory across Bangalore, Coimbatore, Dubai and Phuket.",
   md: "Rohitt Kumar Singh",
   mdRole: "Managing Director",
-  phoneDisplay: "+91 99168 66667",
-  phoneHref: "tel:+919916866667",
+  // The India phone number is deliberately NOT on the site (Dec 2026): it drew spam calls. Enquiries come through the form.
   dubaiPhoneDisplay: "+971 55 482 6069",
   dubaiPhoneHref: "tel:+971554826069",
   email: "sales@100yards.in",
-  whatsapp: "https://wa.me/919916866667",
   address: "430, Uniworks Pro, 4th floor, 5th A Cross Rd, HRBR Layout, 2nd Block, Kalyan Nagar, Bengaluru 560043",
   hours: "Every day, 9 AM – 8 PM",
   reraAgent: "PRM/KA/RERA/1251/310/AG/231030/004229",
@@ -23,10 +21,6 @@ export const company = {
   youtube: "https://www.youtube.com/@RealtorRohitSingh",
   reportPrice: 1000,
 } as const;
-
-export function whatsappLink(text: string) {
-  return `${company.whatsapp}?text=${encodeURIComponent(text)}`;
-}
 
 export const mainNav = [
   { label: "Projects", href: "/projects" },
@@ -123,7 +117,6 @@ export const organizationJsonLd = {
   name: company.name,
   legalName: company.legal,
   description: company.line,
-  telephone: company.phoneDisplay,
   email: company.email,
   address: {
     "@type": "PostalAddress",

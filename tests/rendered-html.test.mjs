@@ -215,7 +215,7 @@ test("ad landing pages show the facts and the form, with no site menu", async ()
   assert.match(html, /id="ad-enquiry"/);
   assert.match(html, /Just your name and number/);
   assert.doesNotMatch(html.slice(html.indexOf("lead-form--ad")), /name="budget"/);
-  assert.match(html, /tel:\+919916866667/);
+  assert.doesNotMatch(html, /99168|9916866667/);
   assert.match(html, /PRM\/KA\/RERA\/1251\/310\/AG\/231030\/004229/);
   assert.match(html, /noindex/);
   assert.doesNotMatch(html, /class="desktop-nav"/);
@@ -360,13 +360,13 @@ test("Urban Townhouses is the newest project, names no developer and has no buil
   assert.doesNotMatch(shop, /value="urban-townhouses-north-bengaluru-airport"/);
 });
 
-test("no page carries a WhatsApp link; the form and the phone are the contact routes", async () => {
+test("no page carries a WhatsApp link or the India phone number; the form is the contact route", async () => {
   for (const path of ["/", "/contact", "/projects", "/projects/birla-evara-sarjapur-road", "/enquire/sobha-parq-city-hennur", "/reports", "/compare", "/resources", "/lab", "/datalab"]) {
     const html = await (await render(path)).text();
     assert.doesNotMatch(html, /wa\.me/, `${path} still has a WhatsApp link`);
+    assert.doesNotMatch(html, /99168|9916866667/, `${path} still shows the India phone number`);
   }
   const contact = await (await render("/contact")).text();
-  assert.match(contact, /tel:\+919916866667/);
   assert.match(contact, /id="callback"/);
 });
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { company, mainNav } from "../lib/company";
 
 export function SiteHeader() {
@@ -45,8 +45,8 @@ export function SiteHeader() {
         ))}
       </nav>
 
-      <a className="button button--gold button--sm header-cta" href={company.phoneHref} data-track="call_clicked">
-        <Phone size={15} aria-hidden="true" /> {company.phoneDisplay}
+      <a className="button button--gold button--sm header-cta" href="/contact#callback" data-track="callback_cta">
+        Request a call back <ArrowUpRight size={15} aria-hidden="true" />
       </a>
 
       <button

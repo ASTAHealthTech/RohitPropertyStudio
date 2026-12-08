@@ -1,5 +1,4 @@
-import { ArrowUpRight, Phone } from "lucide-react";
-import { company } from "../lib/company";
+import { ArrowUpRight } from "lucide-react";
 import { Signature } from "./Signature";
 
 export function ClosingCta({
@@ -24,9 +23,6 @@ export function ClosingCta({
           <div className="closing__buttons">
             <a className="button button--gold" href="/contact#callback" data-track="callback_cta">
               Request a call back <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-            <a className="text-link" href={company.phoneHref} data-track="call_clicked">
-              <Phone size={15} aria-hidden="true" /> Call {company.phoneDisplay}
             </a>
           </div>
         </div>

@@ -393,7 +393,7 @@ body:has(.adpage) .site-footer { display: none; }
   .adhero__copy h1 { font-size: clamp(34px, 10vw, 44px); }
   .adpicks { grid-template-columns: minmax(0, 1fr); }
   .adpage { padding-bottom: 62px; }
-  .adbarb { position: fixed; z-index: var(--z-sticky); inset: auto 0 0 0; display: grid; grid-template-columns: 1fr 1.4fr; border-top: 1px solid var(--gold); background: var(--carbon); }
+  .adbarb { position: fixed; z-index: var(--z-sticky); inset: auto 0 0 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--gold); background: var(--carbon); }
   .adbarb a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: .01em; text-decoration: none; }
   .adbarb a + a { border-left: 1px solid var(--line); }
   .adbarb .adbarb__main { background: var(--gold); color: var(--carbon); }

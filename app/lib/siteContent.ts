@@ -8,8 +8,6 @@ export const brand = {
   companyUrl: "https://100yards.in/",
   aboutUrl: "https://100yards.in/about-us/",
   galleryUrl: "https://100yards.in/gallery/",
-  phoneDisplay: "+91 99168 66667",
-  phoneHref: "tel:+919916866667",
   email: "sales@100yards.in",
   facebook: "https://www.facebook.com/rohitt.kumar.singh.2025?mibextid=wwXIfr",
   youtube: "https://www.youtube.com/@RealtorRohitSingh",
@@ -25,8 +23,6 @@ export const course = {
   level: "Foundational",
   status: "Launch access opening soon",
   cover: "/course/cover.png",
-  whatsapp:
-    "https://wa.me/919916866667?text=I%20would%20like%20early%20access%20to%20the%20Basics%20of%20Real%20Estate%20course.",
   email:
     "mailto:sales@100yards.in?subject=Basics%20of%20Real%20Estate%20-%20Early%20Access",
 } as const;

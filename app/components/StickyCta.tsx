@@ -1,15 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { FileText, Phone } from "lucide-react";
-import { company } from "../lib/company";
+import { FileText } from "lucide-react";
 
 /**
- * The contact dock. The enquiry form and Call are always one tap away: a
- * floating stack at the bottom right on desktop, a full-width bar on phones.
+ * The contact dock. The enquiry form is always one tap away: a floating
+ * button at the bottom right on desktop, a full-width bar on phones.
  * On a project page the form button jumps to that project's enquiry form;
- * elsewhere it opens the call-back form. There is no WhatsApp button: the
- * owner removed it in December 2026 because it drew spam.
+ * elsewhere it opens the call-back form. There is no WhatsApp or Call button:
+ * the owner removed both in December 2026 because they drew spam.
  */
 export function StickyCta() {
   const pathname = usePathname();
@@ -22,14 +21,11 @@ export function StickyCta() {
       <div className="dock-space" aria-hidden="true" />
       <nav className="dock" aria-label="Contact 100 Yards">
         <a
-          className="dock__btn dock__btn--form"
+          className="dock__btn dock__btn--form dock__btn--solo"
           href={onProject ? "#enquire" : "/contact#callback"}
           data-track={onProject ? "project_enquire_cta" : "callback_cta"}
         >
           <FileText size={22} aria-hidden="true" /> <span>{onProject ? "Get price & plans" : "Request a call back"}</span>
-        </a>
-        <a className="dock__btn dock__btn--call" href={company.phoneHref} data-track="call_clicked">
-          <Phone size={22} aria-hidden="true" /> <span>Call<em> {company.phoneDisplay}</em></span>
         </a>
       </nav>
     </>
