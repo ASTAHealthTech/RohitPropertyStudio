@@ -28,6 +28,18 @@ function normalisePhone(raw: string, allowInternational: boolean) {
   return "";
 }
 
+/** The firm's own numbers. People copy them off ads into the form; those are never leads. */
+const OWN_NUMBERS = new Set(["+919916866667", "+918746871902"]);
+
+/** Numbers nobody owns: one digit repeated, or a keyboard run. */
+function looksFake(phone: string) {
+  const d = phone.replace(/^\+91/, "");
+  return /^(\d)\1{9}$/.test(d) || d === "9876543210" || d === "9123456789" || d === "6789012345";
+}
+
+/** The lowest budget band is below every project we advertise. */
+const BELOW_RANGE = "Under ₹75 Lakh";
+
 /** Higher = more likely a real buyer. Shown on the desk, never to the visitor. */
 function scoreLead(kind: string, answers: Record<string, string>, hasEmail: boolean) {
   let score = { ad: 40, report: 55, visit: 50, snapshot: 35, project: 30, nri: 35, commercial: 35, callback: 20 }[kind] ?? 20;
@@ -35,11 +47,12 @@ function scoreLead(kind: string, answers: Record<string, string>, hasEmail: bool
   if (when === "0-3 months") score += 25;
   else if (when === "3-6 months") score += 15;
   else if (when === "6-12 months") score += 5;
-  if (answers.budget && answers.budget !== "Not sure yet") score += 10;
+  if (answers.budget === BELOW_RANGE) score -= 25;
+  else if (answers.budget && answers.budget !== "Not sure yet") score += 10;
   if (answers.purpose) score += 5;
   if (answers.loan === "Pre-approved" || answers.loan === "Not needed") score += 5;
   if (hasEmail) score += 5;
-  return Math.min(100, score);
+  return Math.max(0, Math.min(100, score));
 }
 
 async function verifyTurnstile(token: string, request: Request) {
@@ -77,6 +90,7 @@ export async function POST(request: Request) {
   if (!phone) {
     return json({ message: kind === "nri" ? "Please enter your number with country code, for example +971 55 123 4567." : "Please enter a valid 10-digit mobile number." }, 400);
   }
+  if (OWN_NUMBERS.has(phone) || looksFake(phone)) return json({ message: "Please enter your own mobile number so we can call you." }, 400);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ message: "Please enter a valid email address." }, 400);
   if (kind === "report" && !email) return json({ message: "Please add an email address so we can send the report." }, 400);
   if (body.consent !== true) return json({ message: "Please tick the consent box so we may contact you." }, 400);
@@ -96,6 +110,13 @@ export async function POST(request: Request) {
 
   try {
     const now = new Date().toISOString();
+    // The same number again within 30 minutes is one enquiry, not two: no second row, no second CRM entry.
+    const since = new Date(Date.now() - 30 * 60 * 1000).toISOString();
+    const repeat = await env.ACADEMY_DB.prepare("SELECT id FROM leads WHERE phone = ? AND created_at > ? LIMIT 1").bind(phone, since).first<{ id: string }>();
+    if (repeat) return json({ id: repeat.id, qualified: false, message: "Thank you. Our team will call you shortly." }, 201);
+
+    // An ad enquiry below the price range is kept on the desk but not sent to the sales team's CRM.
+    const belowRange = kind === "ad" && answers.budget === BELOW_RANGE;
     const id = crypto.randomUUID();
     await env.ACADEMY_DB.prepare(
       `INSERT INTO leads (id, kind, name, phone, email, project_slug, project_name, answers, score, source_path,
@@ -111,10 +132,10 @@ export async function POST(request: Request) {
 
     recordEvent("lead_submitted", kind, sourcePath);
     // The lead is saved. Telling the team by email is extra and can never fail the form.
-    await notifyLater({ kind, name, phone, email: email || null, project: clean(body.projectName, 160) || null, answers, sourcePath, source: at("utm_source") || at("referrer", 300), score: scoreLead(kind, answers, Boolean(email)), origin: new URL(request.url).origin });
+    if (!belowRange) await notifyLater({ kind, name, phone, email: email || null, project: clean(body.projectName, 160) || null, answers, sourcePath, source: at("utm_source") || at("referrer", 300), score: scoreLead(kind, answers, Boolean(email)), origin: new URL(request.url).origin });
     // And into the sales team's CRM, where the lead is assigned and followed up.
-    await crmLater({ kind, name, phone, email: email || null, projectSlug: clean(body.projectSlug, 120) || null, projectName: clean(body.projectName, 160) || null, answers, sourcePath, score: scoreLead(kind, answers, Boolean(email)), attribution: { utm_source: at("utm_source"), utm_campaign: at("utm_campaign"), utm_term: at("utm_term"), gclid: at("gclid", 300), fbclid: at("fbclid", 300), referrer: at("referrer", 300) } });
-    return json({ id, message: "Thank you. Our team will call you shortly." }, 201);
+    if (!belowRange) await crmLater({ kind, name, phone, email: email || null, projectSlug: clean(body.projectSlug, 120) || null, projectName: clean(body.projectName, 160) || null, answers, sourcePath, score: scoreLead(kind, answers, Boolean(email)), attribution: { utm_source: at("utm_source"), utm_campaign: at("utm_campaign"), utm_term: at("utm_term"), gclid: at("gclid", 300), fbclid: at("fbclid", 300), referrer: at("referrer", 300) } });
+    return json({ id, qualified: !belowRange, message: "Thank you. Our team will call you shortly." }, 201);
   } catch (error) {
     console.error("Lead submission failed", error);
     return json({ message: "We could not save your details just now. Please try again in a few minutes, or email sales@100yards.in." }, 503);

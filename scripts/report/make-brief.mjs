@@ -268,7 +268,7 @@ if (priceRows.length) {
     <table style="font-size:${priceRows.length > 12 ? 9.4 : 11}pt"><thead><tr>${head.map((h, i) => `<th class="${i === head.length - 1 ? "n" : ""}">${esc(clean(h))}</th>`).join("")}</tr></thead>
     <tbody>${priceRows.slice(0, 16).map((r) => `<tr>${r.map((c, i) => `<td class="${i === r.length - 1 ? "n" : ""}">${i === 0 ? `<b>${esc(clean(c))}</b>` : esc(clean(c))}</td>`).join("")}</tr>`).join("")}</tbody></table>
     <p class="src">Indicative starting prices from the developer's material, as listed by 100 Yards on ${today}. The final price depends on floor, facing and the launch price list.</p>
-    <div class="band">Ask us for the <b>floor-wise price sheet</b> and the units still open. Pre-launch choices go first to buyers who register early. Call or WhatsApp <b>+91 99168 66667</b>.</div>`));
+    <div class="band">Ask us for the <b>floor-wise price sheet</b> and the units still open. Pre-launch choices go first to buyers who register early. Call or WhatsApp <b>+91 87468 71902</b>.</div>`));
 }
 
 /* 5b. Price and size, drawn */
@@ -379,7 +379,7 @@ if (faq.length) pages.push(page(`<p class="kick">Common questions</p><h2>Answers
 /* 13. Next step + notes */
 pages.push(page(`<p class="kick">Your next step</p><h2 style="color:#f1ede2">See it, then decide.</h2>
   <p class="lead">A report can take you to the gate. A site visit shows you the road, the neighbourhood and the view from your floor. We arrange the visit, the price sheet and the home-loan introductions, at no charge to you.</p>
-  <div class="cta"><div><small>Call or WhatsApp</small><b>+91 99168 66667</b></div><div><small>Email</small><b>sales@100yards.in</b></div><div><small>Project page</small><b>100yards.in/projects/${esc(slug)}</b></div></div>
+  <div class="cta"><div><small>Call or WhatsApp</small><b>+91 87468 71902</b></div><div><small>Email</small><b>sales@100yards.in</b></div><div><small>Project page</small><b>100yards.in/projects/${esc(slug)}</b></div></div>
   <div style="position:absolute;left:18mm;right:18mm;bottom:22mm" class="note">
     <p style="color:#d4ad63;letter-spacing:.14em;text-transform:uppercase;font-size:7.6pt;font-weight:700">How this report was made</p>
     <p style="color:#aeb6c7">Project facts, prices, plans and images come from the developer's published material as listed by 100 Yards on ${today}. Area facts and price trends come from the public sources named beside each item, read on ${esc(R.checked)}. Statutory charges use published Karnataka rates.</p>

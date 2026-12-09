@@ -69,7 +69,7 @@ const poster = path.join(ROOT, "public/brand/hero-poster.jpg");
 const QR = await import("qrcode");
 const qr = async (text) => QR.toDataURL(text, { margin: 0, width: 220, color: { dark: "#1b2334", light: "#f2f0ea" } });
 const qrRera = await qr("https://rera.karnataka.gov.in/viewAllProjects");
-const qrAsk = await qr(`https://wa.me/919916866667?text=${encodeURIComponent(`Query about report ${"HY-PIR"}: ${project.name}`)}`);
+const qrAsk = await qr(`https://wa.me/918746871902?text=${encodeURIComponent(`Query about report ${"HY-PIR"}: ${project.name}`)}`);
 
 /* Site documentation — drop files into scripts/report/orders/<slug>/ :
    map.png|jpg and photo-1..photo-3.(png|jpg). Missing files render labeled frames. */

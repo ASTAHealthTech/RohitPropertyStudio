@@ -21,10 +21,11 @@ const CONFIG: Record<LeadKind, { eyebrow: string; title: string; copy: string; s
   ad: {
     eyebrow: "Enquire",
     title: "Get the price sheet and floor plans.",
-    copy: "Just your name and number. An advisor calls you with the current price sheet.",
+    copy: "Your name, number and budget. An advisor calls you with the current price sheet.",
     submit: "Send me the details",
     done: "An advisor will call you with the current price sheet and floor plans.",
-    fields: [],
+    // The budget question is back (Dec 2026): name-and-number-only forms drew wrong numbers and non-buyers.
+    fields: [{ name: "budget", label: "Your budget", options: BUDGET, required: true, full: true }],
   },
   project: {
     eyebrow: "Enquire",
@@ -199,13 +200,15 @@ export function LeadForm({ kind, projectSlug, projectName, siteKey, id, compact 
           sourcePath: window.location.pathname, attribution: readAttribution(), turnstileToken: token,
         }),
       });
-      const result = (await response.json()) as { message?: string };
+      const result = (await response.json()) as { message?: string; qualified?: boolean };
       if (!response.ok) throw new Error(result.message || "The form could not be submitted.");
       setStatus("success");
       window.dispatchEvent(new CustomEvent("academy:track", { detail: { event: `lead_${kind}` } }));
       // Tell the ad platforms a lead happened (only if their tags are installed).
       try { window.fbq?.("track", "Lead", { content_category: kind, content_name: projectName }); } catch { /* tag blocked */ }
-      try { if (window.__hyLeadLabel) window.gtag?.("event", "conversion", { send_to: window.__hyLeadLabel }); window.gtag?.("event", "generate_lead", { form: kind }); } catch { /* tag blocked */ }
+      // Google is told about a lead only when it is a new one in the price range we sell,
+      // so its bidding learns from buyers and not from repeats or low budgets.
+      try { if (window.__hyLeadLabel && result.qualified !== false) window.gtag?.("event", "conversion", { send_to: window.__hyLeadLabel }); window.gtag?.("event", "generate_lead", { form: kind }); } catch { /* tag blocked */ }
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : "The form could not be submitted.");
