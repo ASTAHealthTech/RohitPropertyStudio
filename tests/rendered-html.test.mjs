@@ -215,6 +215,7 @@ test("ad landing pages show the facts and the form, with no site menu", async ()
   assert.match(html, /id="ad-enquiry"/);
   assert.match(html, /Your name, number and budget/);
   assert.match(html.slice(html.indexOf("lead-form--ad")), /name="budget"/);
+  assert.match(html.slice(html.indexOf("lead-form--ad")), /₹1\.5 Cr – ₹2 Cr/);
   assert.doesNotMatch(html, /99168|9916866667/);
   assert.match(html, /PRM\/KA\/RERA\/1251\/310\/AG\/231030\/004229/);
   assert.match(html, /noindex/);

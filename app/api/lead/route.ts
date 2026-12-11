@@ -2,6 +2,8 @@ import { env } from "cloudflare:workers";
 import { recordEvent } from "../../lib/analytics";
 import { crmLater } from "../../lib/crm";
 import { notifyLater } from "../../lib/notify";
+import { BUDGET_UNSURE, budgetBelowStart } from "../../lib/leadBudget";
+import liteData from "../../lib/catalog/projects-lite.json";
 
 /**
  * One endpoint for every property form. Each submission becomes one row in the
@@ -37,18 +39,18 @@ function looksFake(phone: string) {
   return /^(\d)\1{9}$/.test(d) || d === "9876543210" || d === "9123456789" || d === "6789012345";
 }
 
-/** The lowest budget band is below every project we advertise. */
-const BELOW_RANGE = "Under ₹75 Lakh";
+/** Starting price of each project, in lakh, so a budget can be checked against the home it is asking about. */
+const startLakhBySlug = new Map((liteData as { slug: string; priceLakh?: number | null }[]).map((p) => [p.slug, p.priceLakh ?? null]));
 
 /** Higher = more likely a real buyer. Shown on the desk, never to the visitor. */
-function scoreLead(kind: string, answers: Record<string, string>, hasEmail: boolean) {
+function scoreLead(kind: string, answers: Record<string, string>, hasEmail: boolean, belowStart: boolean) {
   let score = { ad: 40, report: 55, visit: 50, snapshot: 35, project: 30, nri: 35, commercial: 35, callback: 20 }[kind] ?? 20;
   const when = answers.timeline ?? "";
   if (when === "0-3 months") score += 25;
   else if (when === "3-6 months") score += 15;
   else if (when === "6-12 months") score += 5;
-  if (answers.budget === BELOW_RANGE) score -= 25;
-  else if (answers.budget && answers.budget !== "Not sure yet") score += 10;
+  if (belowStart) score -= 25;
+  else if (answers.budget && answers.budget !== BUDGET_UNSURE) score += 10;
   if (answers.purpose) score += 5;
   if (answers.loan === "Pre-approved" || answers.loan === "Not needed") score += 5;
   if (hasEmail) score += 5;
@@ -115,8 +117,15 @@ export async function POST(request: Request) {
     const repeat = await env.ACADEMY_DB.prepare("SELECT id FROM leads WHERE phone = ? AND created_at > ? LIMIT 1").bind(phone, since).first<{ id: string }>();
     if (repeat) return json({ id: repeat.id, qualified: false, message: "Thank you. Our team will call you shortly." }, 201);
 
-    // An ad enquiry below the price range is kept on the desk but not sent to the sales team's CRM.
-    const belowRange = kind === "ad" && answers.budget === BELOW_RANGE;
+    // An ad enquiry whose budget is below the project's own starting price is kept on the desk
+    // but not sent to the sales team's CRM. On an area page there is no one price, so only the
+    // lowest band is out of range.
+    const projectSlug = clean(body.projectSlug, 120);
+    const belowStart = budgetBelowStart(answers.budget, startLakhBySlug.get(projectSlug));
+    const belowRange = kind === "ad" && belowStart;
+    // "Not sure yet" still reaches the team, but the ad platforms are not told it was a buyer.
+    const unsure = kind === "ad" && answers.budget === BUDGET_UNSURE;
+    const score = scoreLead(kind, answers, Boolean(email), belowStart);
     const id = crypto.randomUUID();
     await env.ACADEMY_DB.prepare(
       `INSERT INTO leads (id, kind, name, phone, email, project_slug, project_name, answers, score, source_path,
@@ -124,18 +133,18 @@ export async function POST(request: Request) {
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ).bind(
       id, kind, name, phone, email || null,
-      clean(body.projectSlug, 120) || null, clean(body.projectName, 160) || null,
-      JSON.stringify(answers), scoreLead(kind, answers, Boolean(email)), sourcePath,
+      projectSlug || null, clean(body.projectName, 160) || null,
+      JSON.stringify(answers), score, sourcePath,
       at("utm_source"), at("utm_medium"), at("utm_campaign"), at("utm_content"), at("utm_term"),
       at("gclid", 300), at("fbclid", 300), at("referrer", 300), now, now, now,
     ).run();
 
     recordEvent("lead_submitted", kind, sourcePath);
     // The lead is saved. Telling the team by email is extra and can never fail the form.
-    if (!belowRange) await notifyLater({ kind, name, phone, email: email || null, project: clean(body.projectName, 160) || null, answers, sourcePath, source: at("utm_source") || at("referrer", 300), score: scoreLead(kind, answers, Boolean(email)), origin: new URL(request.url).origin });
+    if (!belowRange) await notifyLater({ kind, name, phone, email: email || null, project: clean(body.projectName, 160) || null, answers, sourcePath, source: at("utm_source") || at("referrer", 300), score, origin: new URL(request.url).origin });
     // And into the sales team's CRM, where the lead is assigned and followed up.
-    if (!belowRange) await crmLater({ kind, name, phone, email: email || null, projectSlug: clean(body.projectSlug, 120) || null, projectName: clean(body.projectName, 160) || null, answers, sourcePath, score: scoreLead(kind, answers, Boolean(email)), attribution: { utm_source: at("utm_source"), utm_campaign: at("utm_campaign"), utm_term: at("utm_term"), gclid: at("gclid", 300), fbclid: at("fbclid", 300), referrer: at("referrer", 300) } });
-    return json({ id, qualified: !belowRange, message: "Thank you. Our team will call you shortly." }, 201);
+    if (!belowRange) await crmLater({ kind, name, phone, email: email || null, projectSlug: projectSlug || null, projectName: clean(body.projectName, 160) || null, answers, sourcePath, score, attribution: { utm_source: at("utm_source"), utm_campaign: at("utm_campaign"), utm_term: at("utm_term"), gclid: at("gclid", 300), fbclid: at("fbclid", 300), referrer: at("referrer", 300) } });
+    return json({ id, qualified: !belowRange && !unsure, inRange: !belowRange, message: belowRange ? "Thank you. Homes in this project start above the budget you chose." : "Thank you. Our team will call you shortly." }, 201);
   } catch (error) {
     console.error("Lead submission failed", error);
     return json({ message: "We could not save your details just now. Please try again in a few minutes, or email sales@100yards.in." }, 503);

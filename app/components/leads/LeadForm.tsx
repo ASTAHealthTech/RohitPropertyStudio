@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { BUDGET_OPTIONS } from "../../lib/leadBudget";
 
 /**
  * One form component, seven forms. Each `kind` asks only what that visitor
@@ -13,7 +14,7 @@ export type LeadKind = "ad" | "project" | "visit" | "snapshot" | "report" | "nri
 
 type FieldDef = { name: string; label: string; options?: string[]; placeholder?: string; type?: string; full?: boolean; required?: boolean };
 
-const BUDGET = ["Under ₹75 Lakh", "₹75 Lakh – ₹1.5 Cr", "₹1.5 Cr – ₹3 Cr", "Above ₹3 Cr", "Not sure yet"];
+const BUDGET = BUDGET_OPTIONS;
 const TIMELINE = ["0-3 months", "3-6 months", "6-12 months", "Just exploring"];
 const PURPOSE = ["To live in", "Investment", "Both"];
 
@@ -150,6 +151,7 @@ export function LeadForm({ kind, projectSlug, projectName, siteKey, id, compact 
   const [message, setMessage] = useState("");
   const [token, setToken] = useState("");
   const [armed, setArmed] = useState(false);
+  const [inRange, setInRange] = useState(true);
   const slot = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
 
@@ -200,14 +202,16 @@ export function LeadForm({ kind, projectSlug, projectName, siteKey, id, compact 
           sourcePath: window.location.pathname, attribution: readAttribution(), turnstileToken: token,
         }),
       });
-      const result = (await response.json()) as { message?: string; qualified?: boolean };
+      const result = (await response.json()) as { message?: string; qualified?: boolean; inRange?: boolean };
       if (!response.ok) throw new Error(result.message || "The form could not be submitted.");
+      setInRange(result.inRange !== false);
       setStatus("success");
       window.dispatchEvent(new CustomEvent("academy:track", { detail: { event: `lead_${kind}` } }));
       // Tell the ad platforms a lead happened (only if their tags are installed).
-      try { window.fbq?.("track", "Lead", { content_category: kind, content_name: projectName }); } catch { /* tag blocked */ }
-      // Google is told about a lead only when it is a new one in the price range we sell,
-      // so its bidding learns from buyers and not from repeats or low budgets.
+      // The ad platforms are told about a lead only when it is a new one, with a stated budget
+      // that can buy into the project, so their bidding learns from buyers and not from
+      // repeats, low budgets or "not sure yet".
+      try { if (result.qualified !== false) window.fbq?.("track", "Lead", { content_category: kind, content_name: projectName }); } catch { /* tag blocked */ }
       try { if (window.__hyLeadLabel && result.qualified !== false) window.gtag?.("event", "conversion", { send_to: window.__hyLeadLabel }); window.gtag?.("event", "generate_lead", { form: kind }); } catch { /* tag blocked */ }
     } catch (error) {
       setStatus("error");
@@ -223,7 +227,9 @@ export function LeadForm({ kind, projectSlug, projectName, siteKey, id, compact 
         <CheckCircle2 size={34} aria-hidden="true" />
         <p className="eyebrow">Received</p>
         <h3>Thank you. We have your details.</h3>
-        <p>{cfg.done}</p>
+        {inRange ? <p>{cfg.done}</p> : (
+          <p>Homes in this project start above the budget you chose, so an advisor may not call about it. <a className="text-link" href="/projects">See projects across price ranges</a>.</p>
+        )}
       </div>
     );
   }
