@@ -12,6 +12,6 @@ Plain HTML, CSS and JS in `public/`: no build step.
 ## Deploy (PowerShell)
 
     cd "E:\Rohit Real Estate\embassy-millennium-site"
-    npx wrangler deploy
+    npx wrangler deploy --config wrangler.jsonc
 
 The first deploy also connects embassy.100yards.in. Give it 2 to 5 minutes for the certificate.

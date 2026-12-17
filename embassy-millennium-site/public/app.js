@@ -96,6 +96,22 @@
     });
   });
 
+  /* ---- hero film: the six towers come alive (skipped for reduced motion and data saver) ---- */
+  (function () {
+    var conn = navigator.connection || {};
+    if (reduce || conn.saveData) return;
+    var media = $(".hero__media");
+    var v = document.createElement("video");
+    v.className = "hero__video"; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+    v.preload = "auto";
+    v.src = window.innerWidth > 900 ? "/video/hero-loop-1080.mp4" : "/video/hero-loop-720.mp4";
+    v.addEventListener("playing", function () { media.classList.add("has-video"); }, { once: true });
+    media.appendChild(v);
+    var p = v.play(); if (p && p.catch) p.catch(function () { v.remove(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) v.pause(); else v.play().catch(function () {}); });
+  })();
+
   /* ---- motion ---- */
   var root = document.documentElement;
   if (reduce || !window.gsap || !window.ScrollTrigger) { root.classList.remove("js-motion"); window.__motion = "off"; return; }

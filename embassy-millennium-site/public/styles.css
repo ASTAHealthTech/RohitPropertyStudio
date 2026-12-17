@@ -49,6 +49,8 @@ a { color: var(--gold-hi); }
 .hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .hero__img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; transform-origin: 60% 45%; animation: push 14s var(--ease) both; }
 @keyframes push { from { transform: scale(1.14); filter: saturate(.85); } to { transform: scale(1.02); filter: saturate(1); } }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; opacity: 0; transition: opacity 1.2s ease; }
+.hero__media.has-video .hero__video { opacity: 1; }
 .hero__scrim { position: absolute; inset: 0; z-index: -1; background:
   linear-gradient(180deg, rgba(11, 23, 54, .55) 0%, rgba(11, 23, 54, .05) 28%, rgba(11, 23, 54, .25) 55%, rgba(11, 23, 54, .92) 100%),
   linear-gradient(90deg, rgba(11, 23, 54, .78) 0%, rgba(11, 23, 54, .2) 55%, rgba(11, 23, 54, 0) 100%); }
