@@ -12,7 +12,7 @@ import { BUDGET_OPTIONS } from "../../lib/leadBudget";
  */
 export type LeadKind = "ad" | "project" | "visit" | "snapshot" | "report" | "nri" | "commercial" | "callback";
 
-type FieldDef = { name: string; label: string; options?: string[]; placeholder?: string; type?: string; full?: boolean; required?: boolean };
+export type FieldDef = { name: string; label: string; options?: string[]; placeholder?: string; type?: string; full?: boolean; required?: boolean };
 
 const BUDGET = BUDGET_OPTIONS;
 const TIMELINE = ["0-3 months", "3-6 months", "6-12 months", "Just exploring"];
@@ -142,10 +142,13 @@ function readAttribution(): Record<string, string> {
   return stored;
 }
 
-export function LeadForm({ kind, projectSlug, projectName, siteKey, id, compact = false }: {
+export function LeadForm({ kind, projectSlug, projectName, siteKey, id, compact = false, extraFields }: {
   kind: LeadKind; projectSlug?: string; projectName?: string; siteKey?: string; id?: string; compact?: boolean;
+  /** Questions asked before the standard ones, for a page that needs one more (e.g. which home type). */
+  extraFields?: FieldDef[];
 }) {
   const cfg = CONFIG[kind];
+  const fields = extraFields?.length ? [...extraFields, ...cfg.fields] : cfg.fields;
   const uid = id ?? `lead-${kind}`;
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -187,7 +190,7 @@ export function LeadForm({ kind, projectSlug, projectName, siteKey, id, compact 
     if (siteKey && !token) { setStatus("error"); setMessage("Please complete the security check."); return; }
     const form = new FormData(event.currentTarget);
     const answers: Record<string, string> = {};
-    for (const field of cfg.fields) {
+    for (const field of fields) {
       const value = form.get(field.name);
       if (typeof value === "string" && value) answers[field.name] = value;
     }
@@ -255,7 +258,7 @@ export function LeadForm({ kind, projectSlug, projectName, siteKey, id, compact 
           <input id={`${uid}-email`} name="email" type="email" autoComplete="email" maxLength={160} required={cfg.email === "required"} placeholder="you@example.com" />
         </div>
       )}
-      {cfg.fields.map((field) => (
+      {fields.map((field) => (
         <div className={`field${field.full ? " field--full" : ""}`} key={field.name}>
           <label htmlFor={`${uid}-${field.name}`}>{field.label}</label>
           {field.options ? (
