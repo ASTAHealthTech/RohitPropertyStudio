@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Separate static site with its own Cloudflare Worker (embassy.100yards.in).
+    "embassy-millennium-site/**",
   ]),
   eslint.configs.recommended,
   ...tseslint.configs.recommended,

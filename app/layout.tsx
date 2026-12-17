@@ -11,7 +11,6 @@ import "./styles/catalog.css";
 import "./styles/film.css";
 import "./styles/opening.css";
 import "./styles/mobile.css";
-import "./styles/embassy.css";
 import { EventTracker } from "./components/EventTracker";
 import { MotionLayer } from "./components/MotionLayer";
 import { SiteFooter } from "./components/SiteFooter";

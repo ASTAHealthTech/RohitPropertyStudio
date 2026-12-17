@@ -71,7 +71,40 @@ async function verifyTurnstile(token: string, request: Request) {
   return result.success === true;
 }
 
+/**
+ * Sites of our own on other hostnames (the Embassy Millennium site at embassy.100yards.in)
+ * send their enquiries here from the visitor's browser, so this API answers them with CORS.
+ */
+const PARTNER_ORIGINS = new Set(["https://embassy.100yards.in"]);
+function withCors(request: Request, response: Response) {
+  const origin = request.headers.get("Origin") ?? "";
+  if (PARTNER_ORIGINS.has(origin)) {
+    response.headers.set("Access-Control-Allow-Origin", origin);
+    response.headers.set("Vary", "Origin");
+  }
+  return response;
+}
+
+export function OPTIONS(request: Request) {
+  const origin = request.headers.get("Origin") ?? "";
+  if (!PARTNER_ORIGINS.has(origin)) return new Response(null, { status: 204 });
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "86400",
+      Vary: "Origin",
+    },
+  });
+}
+
 export async function POST(request: Request) {
+  return withCors(request, await handleLead(request));
+}
+
+async function handleLead(request: Request) {
   let body: Body;
   try {
     body = (await request.json()) as Body;
