@@ -5,6 +5,10 @@
   "compatibility_date": "2026-05-15",
   "assets": { "directory": "./public", "not_found_handling": "single-page-application" },
   "workers_dev": false,
-  // Deploying attaches this subdomain to the Worker (100yards.in is on the same Cloudflare account).
-  "routes": [{ "pattern": "embassy.100yards.in", "custom_domain": true }]
+  // Deploying attaches these domains to the Worker. embassyproperties.in must be Active in Cloudflare first.
+  "routes": [
+    { "pattern": "embassyproperties.in", "custom_domain": true },
+    { "pattern": "www.embassyproperties.in", "custom_domain": true },
+    { "pattern": "embassy.100yards.in", "custom_domain": true }
+  ]
 }

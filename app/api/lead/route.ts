@@ -75,7 +75,11 @@ async function verifyTurnstile(token: string, request: Request) {
  * Sites of our own on other hostnames (the Embassy Millennium site at embassy.100yards.in)
  * send their enquiries here from the visitor's browser, so this API answers them with CORS.
  */
-const PARTNER_ORIGINS = new Set(["https://embassy.100yards.in"]);
+const PARTNER_ORIGINS = new Set([
+  "https://embassy.100yards.in",
+  "https://embassyproperties.in",
+  "https://www.embassyproperties.in",
+]);
 function withCors(request: Request, response: Response) {
   const origin = request.headers.get("Origin") ?? "";
   if (PARTNER_ORIGINS.has(origin)) {
