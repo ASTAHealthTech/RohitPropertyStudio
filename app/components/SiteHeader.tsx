@@ -31,7 +31,8 @@ export function SiteHeader() {
   // Ad landing pages carry their own slim bar: one job, no menu to wander into.
   if (pathname.startsWith("/enquire")) return null;
   return (
-    <header className={`site-header${stuck ? " is-stuck" : ""}`}>
+    <>
+    <header className={`site-header${stuck ? " is-stuck" : ""}${open ? " is-open" : ""}`}>
       <a className="site-brand" href="/" aria-label={`${company.name}, home`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="site-brand__logo" src="/brand/logo.png" alt="100 Yards" width={416} height={259} />
@@ -59,7 +60,10 @@ export function SiteHeader() {
       >
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
+    </header>
 
+      {/* Kept outside <header>: the stuck header's backdrop-filter would otherwise
+          trap this fixed panel inside the header's own box, letting the page show through. */}
       <div id="mobile-navigation" className={`mobile-nav${open ? " is-open" : ""}`} hidden={!open}>
         {mainNav.map((item) => (
           <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
@@ -68,6 +72,6 @@ export function SiteHeader() {
           Request a call back <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
-    </header>
+    </>
   );
 }
